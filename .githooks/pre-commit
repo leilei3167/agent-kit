@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
+
+if command -v powershell.exe >/dev/null 2>&1; then
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$REPO_ROOT/tooling/check-secrets.ps1"
+elif command -v python3 >/dev/null 2>&1; then
+  bash "$REPO_ROOT/tooling/check-secrets.sh"
+else
+  echo "ERROR: Neither powershell.exe nor python3 found to run secret check." >&2
+  exit 1
+fi

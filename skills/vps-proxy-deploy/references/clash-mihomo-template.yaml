@@ -1,0 +1,221 @@
+# Clash (Mihomo / Clash Meta) 精简高效模板
+# 替换所有 <PLACEHOLDER> 后使用；切勿把填好真实凭据的文件提交到 Git 仓库！
+
+mixed-port: 7897
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+unified-delay: true
+tcp-concurrent: true
+find-process-mode: strict
+global-client-fingerprint: chrome
+geodata-mode: false
+
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "Mijia Cloud"
+    - "+.push.apple.com"
+
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+    - "localhost.ptlogin2.qq.com"
+    - "+.ntp.org"
+    - "time.*.com"
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  proxy-server-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  fallback:
+    - https://dns.google/dns-query
+    - https://cloudflare-dns.com/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+
+proxies:
+  - name: "<NODE_PREFIX>-VLESS-Reality"
+    type: vless
+    server: <SERVER_IP>
+    port: 443
+    uuid: <VLESS_UUID>
+    network: tcp
+    tls: true
+    udp: true
+    flow: xtls-rprx-vision
+    servername: <REALITY_SNI>
+    client-fingerprint: chrome
+    reality-opts:
+      public-key: <REALITY_PUBLIC_KEY>
+      short-id: <REALITY_SHORT_ID>
+
+  - name: "<NODE_PREFIX>-Hysteria2-Hop"
+    type: hysteria2
+    server: <SERVER_IP>
+    port: 443
+    ports: <HOP_RANGE>
+    hop-interval: 30
+    password: <HY2_PASSWORD>
+    sni: <HY2_SNI>
+    skip-cert-verify: true
+    up: "100 Mbps"
+    down: "500 Mbps"
+
+proxy-groups:
+  - name: "🚀 节点选择"
+    type: select
+    proxies:
+      - 🛡️ 主力优先
+      - ⚡ 自动测速
+      - <NODE_PREFIX>-VLESS-Reality
+      - <NODE_PREFIX>-Hysteria2-Hop
+      - DIRECT
+
+  - name: "📥 下载直连"
+    type: select
+    proxies:
+      - DIRECT
+      - 🚀 节点选择
+
+  - name: "🛡️ 主力优先"
+    type: fallback
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    proxies:
+      - <NODE_PREFIX>-VLESS-Reality
+      - <NODE_PREFIX>-Hysteria2-Hop
+
+  - name: "⚡ 自动测速"
+    type: url-test
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 50
+    proxies:
+      - <NODE_PREFIX>-VLESS-Reality
+      - <NODE_PREFIX>-Hysteria2-Hop
+
+rule-providers:
+  private_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs
+    path: ./ruleset/private_domain.mrs
+
+  apple_cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple-cn.mrs
+    path: ./ruleset/apple_cn_domain.mrs
+
+  microsoft_cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft@cn.mrs
+    path: ./ruleset/microsoft_cn_domain.mrs
+
+  steam_cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/steam@cn.mrs
+    path: ./ruleset/steam_cn_domain.mrs
+
+  cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs
+    path: ./ruleset/cn_domain.mrs
+
+  geolocation_not_cn:
+    type: http
+    behavior: domain
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-!cn.mrs
+    path: ./ruleset/geolocation_not_cn.mrs
+
+  private_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/private.mrs
+    path: ./ruleset/private_ip.mrs
+
+  telegram_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/telegram.mrs
+    path: ./ruleset/telegram_ip.mrs
+
+  cn_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    interval: 86400
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
+    path: ./ruleset/cn_ip.mrs
+
+rules:
+  - RULE-SET,private_domain,DIRECT
+  - RULE-SET,private_ip,DIRECT,no-resolve
+  - PROCESS-NAME,Motrix.exe,📥 下载直连
+  - PROCESS-NAME,aria2c.exe,📥 下载直连
+  - PROCESS-NAME,qbittorrent.exe,📥 下载直连
+  - PROCESS-NAME,BitComet.exe,📥 下载直连
+  - PROCESS-NAME,Transmission.exe,📥 下载直连
+  - PROCESS-NAME,uTorrent.exe,📥 下载直连
+  - PROCESS-NAME,Thunder.exe,📥 下载直连
+  - PROCESS-NAME,DownloadSDKServer.exe,📥 下载直连
+  - PROCESS-NAME,BaiduNetdisk.exe,📥 下载直连
+  - PROCESS-NAME,BaiduNetdiskHost.exe,📥 下载直连
+  - PROCESS-NAME,IDMan.exe,📥 下载直连
+  - PROCESS-NAME,fdm.exe,📥 下载直连
+  - DOMAIN-SUFFIX,steamcontent.com,📥 下载直连
+  - DOMAIN-SUFFIX,steampipe.akamaized.net,📥 下载直连
+  - DOMAIN-SUFFIX,steamserver.net,📥 下载直连
+  - RULE-SET,steam_cn_domain,📥 下载直连
+  - RULE-SET,apple_cn_domain,DIRECT
+  - RULE-SET,microsoft_cn_domain,DIRECT
+  - RULE-SET,cn_domain,DIRECT
+  - RULE-SET,geolocation_not_cn,🚀 节点选择
+  - RULE-SET,telegram_ip,🚀 节点选择,no-resolve
+  - RULE-SET,cn_ip,DIRECT
+  - MATCH,🚀 节点选择

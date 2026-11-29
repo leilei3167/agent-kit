@@ -1,0 +1,30 @@
+# Sensitive credentials & keys
+.env
+.env.*
+*.key
+*.pem
+*.ppk
+*.crt
+*.p12
+*secret*
+*credential*
+*token*
+!tooling/check-secrets.ps1
+!tooling/check-secrets.sh
+!.github/workflows/secret-check.yml
+!.githooks/pre-commit
+
+# Generated personal proxy configs & temporary payloads
+*-clash.yaml
+gcp-clash.yaml
+gist_patch.json
+!skills/**/references/*template*.yaml
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
