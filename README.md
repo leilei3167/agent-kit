@@ -69,7 +69,7 @@ npx skills remove -g
 
 | Skill | Scope | Description | Entrypoint |
 | :--- | :--- | :--- | :--- |
-| **`vps-proxy-deploy`** | Cloud-Agnostic Linux | 将任意 Debian/Ubuntu VPS 一键改造为防探测双协议代理节点（`sing-box`: `VLESS + XTLS-Vision + REALITY` + `Hysteria2` UDP 端口跳跃），生成带下载/Steam 直连分流的 Clash (Mihomo) 配置并托管至 GitHub Secret Gist。 | [`SKILL.md`](./skills/vps-proxy-deploy/SKILL.md) |
+| **`vps-proxy-deploy`** | Cloud-Agnostic Linux | 引导式信息采集 + 执行前变更清单强制确认；在任意 Debian/Ubuntu/RHEL 系 VPS（搬瓦工/DMIT/GCP/AWS/Oracle 等）无损部署 `sing-box`（`VLESS-Reality` + `Hysteria2` 独立表端口跳跃），支持 Secret Gist / 局域网临时 URL / 本地分享三模交付。 | [`SKILL.md`](./skills/vps-proxy-deploy/SKILL.md) |
 
 ---
 

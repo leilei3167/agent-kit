@@ -1,5 +1,6 @@
 # Clash (Mihomo / Clash Meta) 精简高效模板
-# 替换所有 <PLACEHOLDER> 后使用；切勿把填好真实凭据的文件提交到 Git 仓库！
+# 替换所有 <PLACEHOLDER> 后使用；若 ENABLE_HOP=false，删除 Hysteria2 节点下的 ports 与 hop-interval 两行。
+# 切勿把填好真实凭据的文件提交到任何 Git 仓库！
 
 mixed-port: 7897
 allow-lan: false
@@ -63,7 +64,7 @@ proxies:
   - name: "<NODE_PREFIX>-VLESS-Reality"
     type: vless
     server: <SERVER_IP>
-    port: 443
+    port: <LISTEN_PORT>
     uuid: <VLESS_UUID>
     network: tcp
     tls: true
@@ -78,7 +79,7 @@ proxies:
   - name: "<NODE_PREFIX>-Hysteria2-Hop"
     type: hysteria2
     server: <SERVER_IP>
-    port: 443
+    port: <LISTEN_PORT>
     ports: <HOP_RANGE>
     hop-interval: 30
     password: <HY2_PASSWORD>
@@ -197,15 +198,20 @@ rules:
   - RULE-SET,private_domain,DIRECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - PROCESS-NAME,Motrix.exe,📥 下载直连
+  - PROCESS-NAME,Motrix,📥 下载直连
   - PROCESS-NAME,aria2c.exe,📥 下载直连
+  - PROCESS-NAME,aria2c,📥 下载直连
   - PROCESS-NAME,qbittorrent.exe,📥 下载直连
+  - PROCESS-NAME,qbittorrent,📥 下载直连
   - PROCESS-NAME,BitComet.exe,📥 下载直连
   - PROCESS-NAME,Transmission.exe,📥 下载直连
+  - PROCESS-NAME,Transmission,📥 下载直连
   - PROCESS-NAME,uTorrent.exe,📥 下载直连
   - PROCESS-NAME,Thunder.exe,📥 下载直连
   - PROCESS-NAME,DownloadSDKServer.exe,📥 下载直连
   - PROCESS-NAME,BaiduNetdisk.exe,📥 下载直连
   - PROCESS-NAME,BaiduNetdiskHost.exe,📥 下载直连
+  - PROCESS-NAME,BaiduNetdisk_mac,📥 下载直连
   - PROCESS-NAME,IDMan.exe,📥 下载直连
   - PROCESS-NAME,fdm.exe,📥 下载直连
   - DOMAIN-SUFFIX,steamcontent.com,📥 下载直连
