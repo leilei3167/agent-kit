@@ -71,13 +71,14 @@ npx skills remove -g
 
 ## Skills Catalog
 
-本仓库目前共收录 **20 个 Skills**，按 **基础设施运维（原创）**、**AI 研发全生命周期工作流（需求设计 → 任务实施 → 复盘架构）** 及 **支撑依赖** 分类整理。
+本仓库目前共收录 **21 个 Skills**，按 **原创工程与运维自动化**、**AI 研发全生命周期工作流（需求设计 → 任务实施 → 复盘架构）** 及 **支撑依赖** 分类整理。
 
-### 1. 基础设施与运维自动化（Original）
+### 1. 原创工程与运维自动化（Original）
 
 | Skill | 定位 | 核心原理与介绍 | 典型应用场景 | 入口 |
 | :--- | :--- | :--- | :--- | :--- |
 | **`vps-proxy-deploy`** | Cloud-Agnostic Linux | 引导式信息采集 + 执行前变更清单强制确认；在任意 Debian/Ubuntu/RHEL 系 VPS 无损部署 `sing-box`（`VLESS-Reality` + `Hysteria2` 独立表端口跳跃），支持 Secret Gist / 局域网临时 URL / 本地分享三模交付。 | 拿到新 VPS（搬瓦工/DMIT/GCP/AWS/Oracle 等）快速搭建抗探测双协议代理节点，绕过运营商 UDP QoS 或更新私有 Clash 订阅。 | [`SKILL.md`](./skills/vps-proxy-deploy/SKILL.md) |
+| **`humanizer`** | PR & Prose Anti-Slop | 双模去 AI 味审核与改写 Skill（渐进式加载 `pr-slop-audit.md` 与 `prose-humanizer.md`）：PR 模式联审描述、Commit 署名、Diff 膨胀/虚假单测并附 2 题 Maintainer 压力追问；散文模式覆盖中英文 AI 味线索，严守事实与代码零失真。 | 发起 GitHub PR / Commit / Review 回复前自检排雷（防 `extractive` / `closed-as-slop`），或润色中英文技术文档、文章与简历最大化真人感。 | [`SKILL.md`](./skills/humanizer/SKILL.md) |
 
 ---
 
@@ -143,6 +144,7 @@ npx skills remove -g
 2. 规格切片   ──▶ to-spec 沉淀规格文档 ──▶ to-tickets 垂直切片拆票
 3. 验证与编码 ──▶ 首次建项目先跑 create-verification-skill
                  开新窗口逐票执行：新功能用 tdd，修缺陷用 tdd-bugfix
+                 发起 PR / 写文档前跑 humanizer 去 AI 味与排雷
                  换模型/续窗口用 handoff；看大白话进度用 bro
 4. 复盘与演进 ──▶ 会话结束跑 retro；反复犯错跑 correct；文档臃肿跑 no-prose
                  周期性还技术债跑 improve-codebase-architecture
@@ -161,8 +163,9 @@ agent-kit/
 ├── .gitignore / .gitattributes             # 凭据屏蔽与跨平台 LF 换行强制策略
 ├── .githooks/pre-commit                    # 提交前本地自动敏感信息阻断
 ├── .github/workflows/secret-check.yml      # Push / PR 云端 CI 敏感信息门禁
-├── skills/                                 # 标准 Agent Skills（npx skills 自动发现目录，共 20 个）
+├── skills/                                 # 标准 Agent Skills（npx skills 自动发现目录，共 21 个）
 │   ├── vps-proxy-deploy/                   # [原创] 双协议抗探测代理节点部署
+│   ├── humanizer/                          # [原创] GitHub PR/Diff 与中英文文本去 AI 味审核
 │   ├── in-your-own-words/                  # [需求] 复述对齐
 │   ├── grill-me/ & grilling/               # [需求] 决策树追问
 │   ├── reframe/                            # [需求] 领域术语重构
